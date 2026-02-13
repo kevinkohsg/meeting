@@ -1,13 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>myapp</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Brief Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- TODO: Add CDN for PDF.js -->
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Meeting Brief Planner</h1>
+        <button id="export-btn" class="btn" aria-label="Export brief">Export</button>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar__section">
+                <h2 class="sidebar__title">Upload Documents</h2>
+                <p>Upload up to 4 PDF documents. The company name will be automatically detected from the first file's name.</p>
+                <div id="file-upload-container">
+                    <input type="file" class="file-upload" accept=".pdf" aria-label="Document upload 1">
+                </div>
+                <button id="add-file-btn" class="btn" aria-label="Add another file upload">+</button>
+            </div>
+            <div class="sidebar__section">
+                 <button id="generate-report-btn" class="btn btn--primary">Generate Report</button>
+            </div>
+        </aside>
+
+        <main id="brief-content" class="main-content">
+            <div id="toast" class="toast" role="alert"></div>
+            <!-- Brief sections will be populated by app.js -->
+        </main>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
 </html>
